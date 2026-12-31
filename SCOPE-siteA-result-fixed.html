@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCOPE｜サイトAの分析結果</title>
+<style>
+:root{--g:#205b48;--m:#a8d9c2;--bg:#f8fbf9;--line:#dce9e1;--ink:#20332b;--muted:#68776f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.75}
+header{height:68px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5%,calc((100% - 1040px)/2))}
+.brand{font-size:1.25rem;font-weight:800;letter-spacing:.12em;color:var(--g)}main{max-width:1040px;margin:36px auto;padding:0 20px}
+.back{color:var(--muted);text-decoration:none;font-size:.9rem}.hero{margin-top:18px;background:linear-gradient(120deg,#eaf5ee,#f7fbf8);border:1px solid var(--line);border-radius:18px;padding:28px}
+.eyebrow{font-size:.78rem;color:var(--g);font-weight:bold;letter-spacing:.12em}.hero h1{margin:6px 0;color:var(--g);font-size:2rem}.hero p{margin:0;color:#52665b}
+.meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:.82rem}
+.notice,.source{background:white;border:1px solid var(--line);border-left:4px solid var(--g);border-radius:10px;padding:16px 18px;margin:20px 0;font-size:.9rem}
+h2{font-size:1.25rem;color:var(--g);margin:30px 0 13px}.overview{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.stat,.item{background:white;border:1px solid var(--line);border-radius:13px;padding:17px}.stat b{display:block;font-size:1.5rem;color:var(--g)}.stat span{font-size:.82rem;color:var(--muted)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}.filters{display:flex;gap:7px;flex-wrap:wrap}
+.filter{border:1px solid var(--line);background:white;border-radius:30px;padding:7px 12px;cursor:pointer;color:var(--ink)}.filter.active{background:var(--g);color:white;border-color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.item-top{display:flex;justify-content:space-between;gap:8px}.item h3{font-size:1rem;margin:0}.tag{font-size:.72rem;border-radius:20px;padding:3px 9px;white-space:nowrap;font-weight:bold}
+.yes{background:#e7f4ec;color:#236244}.partial{background:#fff3dc;color:#8b5d13}.none{background:#f0f2f1;color:#65716a}
+.item p{font-size:.87rem;color:#53645a;margin:11px 0}
+details{border-top:1px solid #edf2ee;padding-top:9px}summary{cursor:pointer;color:var(--g);font-size:.84rem;font-weight:bold}details p{font-size:.82rem!important}
+.source{border-left:1px solid var(--line);word-break:break-word}.source a{color:var(--g)}footer{text-align:center;color:#839188;font-size:.78rem;padding:28px;border-top:1px solid var(--line);margin-top:30px}
+@media(max-width:680px){main{margin:22px auto;padding:0 14px}.hero{padding:22px}.hero h1{font-size:1.65rem}.grid{grid-template-columns:1fr}.overview{grid-template-columns:1fr 1fr}.overview .stat:last-child{grid-column:1/-1}header{padding:0 16px}}
+
+/* 見やすさ改善 */
+.list-intro{margin:-5px 0 12px;color:var(--muted);font-size:.86rem}
+.priority{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:26px 0 30px}
+.priority-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.priority-mark{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#fff0d8;color:#8b5d13;font-weight:900;font-size:1.15rem}
+.priority-head h2{margin:0;font-size:1.12rem}.priority-head p{margin:2px 0 0;color:var(--muted);font-size:.82rem}
+.priority-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.priority-card{background:#fffaf1;border:1px solid #f0dfbd;border-radius:11px;padding:14px}
+.priority-label{display:inline-block;color:#8b5d13;background:#ffefd1;border-radius:20px;padding:2px 8px;font-size:.7rem;font-weight:700;margin-bottom:7px}
+.priority-card b{display:block;font-size:.9rem}.priority-card p{font-size:.8rem;color:#59675f;margin:6px 0 8px;line-height:1.6}
+.priority-card a{font-size:.78rem;font-weight:700;text-decoration:none}
+.toolbar>span{max-width:100%}
+.item{padding:15px 16px;box-shadow:0 2px 8px rgba(32,91,72,.035)}
+.item p{margin:8px 0;font-size:.84rem;line-height:1.65}
+.item h3{font-size:.94rem;line-height:1.45}
+.item-top{align-items:center}
+.item details p{margin-top:8px!important}
+.item[hidden]{display:none}
+.filter{font-size:.78rem;padding:6px 11px}
+@media(max-width:760px){.priority-grid{grid-template-columns:1fr}.priority{padding:16px}.priority-card{padding:12px}}
+
+</style></head><body>
+<header><div class="brand">SCOPE</div><span style="font-size:.8rem;color:#718178">分析結果</span></header>
+<main><a class="back" href="https://katakana1010.github.io/">← トップページへ戻る</a>
+<section class="hero"><div class="eyebrow">TERMS REVIEW</div><h1>サイトA</h1><p>利用規約から、確認しておきたいポイントを整理しました。</p>
+</section>
+<div class="notice"><b>この結果を見る前に</b><br>ここに表示しているのは、確認できた利用規約の内容です。プライバシーポリシーなど別の文書に詳しい説明がある場合があります。「記載なし」は、サービス全体で行っていないという意味ではありません。</div>
+<section class="priority">
+  <div class="priority-head"><span class="priority-mark">!</span><div><h2>先に知っておきたいこと</h2><p>利用する前に、まずこの3つを確認しておきましょう。</p></div></div>
+  <div class="priority-grid">
+    <div class="priority-card"><b>誰でも見られる投稿は、運営側も使える</b><p>全体に公開した写真や文章は、運営側がコピーしたり、内容を変えたりして使えると書かれています。</p><a href="#category-7">著作権・知的財産権を見る →</a></div>
+    <div class="priority-card"><b>利用者の情報をほかの相手に渡すことがある</b><p>サービスを運営する国や、運営を手伝う会社などに情報を渡す場合があります。</p><a href="#category-4">第三者への情報提供を見る →</a></div>
+    <div class="priority-card"><b>アカウントを消しても、何が消えるかは分からない</b><p>アカウントは削除できますが、写真や個人情報なども消えるかは、この利用規約だけでは分かりません。</p><a href="#category-10">データの削除を見る →</a></div>
+  </div>
+</section>
+<h2>その他の確認結果</h2><p class="list-intro">各項目の内容を短くまとめています。詳しい説明は「詳しく見る」から確認できます。</p>
+<div class="toolbar"><span style="font-size:.85rem;color:#68776f">気になる項目から、内容と規約の根拠を確認できます。</span><div class="filters">
+<button class="filter active" data-filter="all">すべて</button><button class="filter" data-filter="yes">記載あり</button><button class="filter" data-filter="partial">要確認</button><button class="filter" data-filter="none">明確な記載なし</button></div></div>
+<div class="grid" id="cards">
+<article class="item" data-status="partial"><div class="item-top"><h3 id="category-1">1. 個人情報</h3><span class="tag partial">要確認</span></div><p>利用者が共有する情報を収集・使用・保存・処理・共有すると説明されています。ただし、具体的な情報の種類や利用目的の詳細は、この規約本文だけでは分かりません。</p><details><summary>詳しく見る</summary><p>第2条では、情報の取扱いの詳細はプライバシーポリシーで説明するとしています。対象情報や利用目的は別文書も確認する必要があります。</p></details></article>
+<article class="item" data-status="none"><div class="item-top"><h3>2. 位置情報</h3><span class="tag none">明確な記載なし</span></div><p>位置情報を取得するか、どのように利用するかについて、この規約本文では具体的な説明を確認できません。</p><details><summary>詳しく見る</summary><p>位置情報の取得・利用の有無は、プライバシーポリシーやアプリの権限説明などで確認する必要があります。</p></details></article>
+<article class="item" data-status="none"><div class="item-top"><h3>3. 閲覧・利用履歴</h3><span class="tag none">明確な記載なし</span></div><p>閲覧履歴や操作履歴などを取得・分析するかについて、この規約本文では具体的な説明を確認できません。</p><details><summary>詳しく見る</summary><p>利用状況の記録や分析の有無・目的は、プライバシーポリシーなどの関連文書を確認してください。</p></details></article>
+<article class="item" data-status="yes"><div class="item-top"><h3>4. 第三者への情報提供</h3><span class="tag yes">記載あり</span></div><p>サービス運営国や、サービス提供を支援するパートナーへの情報移転・共有について同意を求めています。</p><details><summary>詳しく見る</summary><p>第2条では、サービス運営に必要な範囲で情報を共有・移転すると説明しています。共有先や対象情報の詳細は、プライバシーポリシーで確認する必要があります。</p></details></article>
+<article class="item" data-status="yes"><div class="item-top"><h3>5. 広告・マーケティング</h3><span class="tag yes">記載あり</span></div><p>プロモーション目的のSMSを送信する場合があると記載されています。また、有料プランによってアプリ内広告を削除できると説明されています。</p><details><summary>詳しく見る</summary><p>第3条ではプロモーションSMSと配信停止方法を説明し、第8条には広告を削除する有料プランの記載があります。</p></details></article>
+<article class="item" data-status="yes"><div class="item-top"><h3>6. 投稿コンテンツ</h3><span class="tag yes">記載あり</span></div><p>写真・動画・コメントなど、サービス上で共有するコンテンツについて、利用者自身が責任を負うとされています。</p><details><summary>詳しく見る</summary><p>第4条では、共有するコンテンツを利用する権利があることや、規約などに適合することを利用者が確保するとしています。</p></details></article>
+<article class="item" data-status="yes"><div class="item-top"><h3 id="category-7">7. 著作権・知的財産権</h3><span class="tag yes">記載あり</span></div><p>公開範囲によって、投稿コンテンツをサービス側が利用できる条件が異なります。公開コンテンツには、無償で利用できるライセンスを付与するとされています。</p><details><summary>詳しく見る</summary><p>第4条では、友達限定コンテンツと全体公開コンテンツを分けています。全体公開コンテンツについては、複製・変更・公開・配信などを行えるライセンスが定められています。</p></details></article>
+<article class="item" data-status="none"><div class="item-top"><h3>8. AIによるデータ利用</h3><span class="tag none">明確な記載なし</span></div><p>投稿や利用者データをAIの学習・改善に使うかについて、この規約本文では具体的な説明を確認できません。</p><details><summary>詳しく見る</summary><p>AI利用の有無や対象データは、この規約だけでは判断できません。プライバシーポリシーやAI関連の説明文書があれば、そちらも確認してください。</p></details></article>
+<article class="item" data-status="partial"><div class="item-top"><h3>9. データの保存</h3><span class="tag partial">要確認</span></div><p>情報を保存・処理すると記載されていますが、保存期間や保存場所などの具体的な条件は、この規約本文だけでは分かりません。</p><details><summary>詳しく見る</summary><p>第2条に情報の保存・処理への言及があります。保存期間や保存先の詳細はプライバシーポリシーなどで確認する必要があります。</p></details></article>
+<article class="item" data-status="partial"><div class="item-top"><h3 id="category-10">10. データの削除</h3><span class="tag partial">要確認</span></div><p>利用者はアカウントを削除できます。ただし、削除されるデータの範囲や処理の詳細は、プライバシーポリシーに従うとされています。</p><details><summary>詳しく見る</summary><p>第6条では、アプリの設定からアカウント削除を行えると説明しています。また、一定期間利用がない場合にアカウントを削除する場合があるとしています。</p></details></article>
+<article class="item" data-status="partial"><div class="item-top"><h3>11. セキュリティ</h3><span class="tag partial">要確認</span></div><p>電話番号の更新をアカウント確認やセキュリティのために必要とし、セキュリティ警告をSMSで送る場合があるとしています。具体的な保護対策は不明です。</p><details><summary>詳しく見る</summary><p>第2条では電話番号の更新とアカウント保護に触れ、第3条ではセキュリティ警告などのSMSに触れています。技術的な対策は、この規約本文からは確認できません。</p></details></article>
+<article class="item" data-status="yes"><div class="item-top"><h3>12. 利用条件・年齢制限</h3><span class="tag yes">記載あり</span></div><p>原則として13歳以上が利用対象です。地域によっては、保護者などの同意が別途必要になる場合があります。</p><details><summary>詳しく見る</summary><p>第1条では、13歳以上であることを利用条件の一つとして定めています。また、居住地域の同意年齢に達していない場合は、親権者または後見人の同意が必要となる場合があります。</p></details></article>
+</div>
+<div class="source"><b>確認した資料</b><br>サイトA 利用規約（最終更新日：2026年6月30日）<br><a href="https://katakana1010.github.io/siteAA/" target="_blank" rel="noopener">元の利用規約を確認する</a><br><br><b>注意</b><br>このページは利用規約本文をもとにした整理であり、法的な評価や安全性の保証ではありません。プライバシーポリシーなど別文書の内容は、この結果に含めていません。</div>
+</main><footer>SCOPE · 利用規約を、もっと分かりやすく。</footer>
+<script>
+document.querySelectorAll(".filter").forEach(button=>button.addEventListener("click",()=>{
+ document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));button.classList.add("active");
+ const f=button.dataset.filter;document.querySelectorAll(".item").forEach(card=>card.hidden=!(f==="all"||card.dataset.status===f));
+}));
+</script></body></html>
